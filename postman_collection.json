@@ -1,0 +1,287 @@
+{
+  "info": {
+    "_postman_id": "fundsroom-erp-crm-collection-2026",
+    "name": "Fundsroom Mini ERP & CRM API Collection",
+    "description": "Postman API test collection for Fundsroom Full Stack Developer Case Study assignment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login - Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@fundsroom.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Sales Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sales@fundsroom.com\",\n  \"password\": \"sales123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/auth/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer CRM Module",
+      "item": [
+        {
+          "name": "Get All Customers (With Search & Filter)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/customers?search=Apex",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "customers"],
+              "query": [
+                { "key": "search", "value": "Apex" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Star Electronics Pvt Ltd\",\n  \"mobile\": \"9876500000\",\n  \"email\": \"contact@starelectronics.com\",\n  \"business_name\": \"Star Trading\",\n  \"gst_number\": \"27AAAAA11111Z0\",\n  \"customer_type\": \"Wholesale\",\n  \"address\": \"Industrial Estate Phase 2, Pune\",\n  \"status\": \"Active\",\n  \"follow_up_date\": \"2026-08-30\",\n  \"notes\": \"Interested in bulk monitor purchases.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Add Follow-up Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Discussed wholesale discount tiers for Q3 delivery.\",\n  \"follow_up_date\": \"2026-08-28\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/customers/1/follow-ups",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "customers", "1", "follow-ups"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products & Stock Catalog",
+      "item": [
+        {
+          "name": "Get Products (Low Stock Filter)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/products?low_stock=true",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "products"],
+              "query": [
+                { "key": "low_stock", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add New Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Logitech MX Master 3S Mouse\",\n  \"sku\": \"ACC-LOGI-MX3S\",\n  \"category\": \"Accessories\",\n  \"unit_price\": 8990.00,\n  \"current_stock\": 15,\n  \"min_stock_quantity\": 5,\n  \"warehouse_location\": \"Rack C-02\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "products"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory & Stock Movements",
+      "item": [
+        {
+          "name": "Get Stock Movement Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/stock/movements",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "stock", "movements"]
+            }
+          }
+        },
+        {
+          "name": "Record Manual Stock Intake (IN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": 1,\n  \"quantity\": 10,\n  \"movement_type\": \"IN\",\n  \"reason\": \"Warehouse Shipment Intake #PO-991\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/stock/movements",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "stock", "movements"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales Challans & Business Logic",
+      "item": [
+        {
+          "name": "Create Sales Challan (Draft)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"status\": \"Draft\",\n  \"notes\": \"Test sales challan creation\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2,\n      \"unit_price\": 45000.00\n    },\n    {\n      \"product_id\": 2,\n      \"quantity\": 5,\n      \"unit_price\": 1250.00\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/challans",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challans"]
+            }
+          }
+        },
+        {
+          "name": "Confirm Sales Challan (Reduces Stock)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/challans/1/confirm",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challans", "1", "confirm"]
+            }
+          }
+        },
+        {
+          "name": "Test Insufficient Stock Error (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"status\": \"Confirmed\",\n  \"items\": [\n    {\n      \"product_id\": 3,\n      \"quantity\": 9999,\n      \"unit_price\": 450.00\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/challans",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challans"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
